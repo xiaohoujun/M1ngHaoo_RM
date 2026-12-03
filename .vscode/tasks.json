@@ -1,0 +1,59 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "OpenCV: 编译当前文件",
+            "detail": "编译当前打开/活动的 .cpp（默认生成任务），产物为同名 .exe",
+            "type": "shell",
+            "command": "cmd",
+            "args": ["/c", "build.cmd", "${file}"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$msCompile",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "OpenCV: 编译并运行当前文件",
+            "detail": "先编译当前文件，再把 OpenCV 的 DLL 目录放进 PATH 后运行同名 exe",
+            "type": "shell",
+            "command": "cmd",
+            "args": ["/c", "run.cmd", "${fileBasenameNoExtension}"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "OpenCV: 编译当前文件",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "OpenCV: 编译 main.cpp",
+            "detail": "固定编译 main.cpp，生成 main.exe",
+            "type": "shell",
+            "command": "cmd",
+            "args": ["/c", "build.cmd", "main.cpp"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": "$msCompile",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        }
+    ]
+}

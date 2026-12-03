@@ -1,0 +1,11 @@
+# 编译产物
+build/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+
+# Visual Studio 本地缓存
+.vs/
