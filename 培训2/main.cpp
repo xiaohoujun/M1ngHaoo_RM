@@ -12,18 +12,24 @@ int main() {
     cv::Mat hsv;
     cv::cvtColor(src, hsv, cv::COLOR_BGR2HSV);
 
-    cv::Scalar lower_green1 = cv::Scalar(28, 40, 140);
-    cv::Scalar upper_green1 = cv::Scalar(40, 255, 255);
-    cv::Mat mask;
+    cv::Scalar lower_red1 = cv::Scalar(0, 50, 50);
+    cv::Scalar upper_red1 = cv::Scalar(10, 255, 255);
+    cv::Scalar lower_red2 = cv::Scalar(160, 50, 50);
+    cv::Scalar upper_red2 = cv::Scalar(180, 255, 255);
 
-    cv::inRange(hsv, lower_green1, upper_green1, mask);
+    cv::Mat mask1, mask2, redMask;
+
+    cv::inRange(hsv, lower_red1, upper_red1, mask1);
+    cv::inRange(hsv, lower_red2, upper_red2, mask2);
+
+    redMask = mask1 | mask2;
 
     cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(12, 12));
 
-    cv::morphologyEx(mask, mask, cv::MORPH_CLOSE, kernel);
+    cv::morphologyEx(redMask, redMask, cv::MORPH_CLOSE, kernel);
 
     std::vector<std::vector<cv::Point>> contours;
-    cv::findContours(mask, contours, cv::RETR_LIST, cv::CHAIN_APPROX_SIMPLE);
+    cv::findContours(redMask, contours, cv::RETR_LIST, cv::CHAIN_APPROX_SIMPLE);
 
     cv::Mat result = src.clone();
 
@@ -65,7 +71,7 @@ int main() {
     cv::namedWindow("redMask", cv::WINDOW_NORMAL);
     cv::namedWindow("result",  cv::WINDOW_NORMAL);
     cv::imshow("apple",   src);
-    cv::imshow("redMask", mask);
+    cv::imshow("redMask", redMask);
     cv::imshow("result",  result);
 
     cv::waitKey(0);
