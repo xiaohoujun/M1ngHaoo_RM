@@ -75,7 +75,6 @@ int main() {
     cv::imshow("result",  result);
 
     cv::waitKey(0);
-
     cv::destroyAllWindows();
     return 0;
 }
