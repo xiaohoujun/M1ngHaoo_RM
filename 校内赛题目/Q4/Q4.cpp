@@ -34,7 +34,7 @@ int main(){
         double mn=0,mx=0;
         cv::minMaxLoc(dist, &mn, &mx, 0, 0, one);
         int r=(int)(mx+0.5);
-        if (r < 10 || r > 26) continue;
+        if (r < 10 || r > 25) continue;
         cv::Moments mo= cv::moments(one, true);
         if(mo.m00==0) continue;
         cv::Point c((int)(mo.m10/mo.m00), (int)(mo.m01/mo.m00));
